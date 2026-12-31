@@ -3,6 +3,7 @@ import { GridBackground } from '@/components/GridBackground';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { About, Career, Contact, DoneProjects, Interests, NowProjects, Skills } from '@/components/sections';
+import { TvIntro } from '@/components/TvIntro';
 import { profile } from '@/data/profile';
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#main">Tới nội dung chính</a>
+      <TvIntro />
       <GridBackground />
       <div className="crt" aria-hidden="true" />
       <EmblemDefs />

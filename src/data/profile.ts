@@ -39,6 +39,15 @@ export type Score = Sample & {
     badges?: string[]; // chỉ hiện ở mục đầu tiên (khung vàng)
 };
 
+export type SocialName =
+    | "facebook"
+    | "x"
+    | "telegram"
+    | "instagram"
+    | "threads"
+    | "github";
+export type Social = { network: SocialName; url: string };
+
 export type Profile = {
     name: { first: string; last: string };
     role: string;
@@ -53,7 +62,7 @@ export type Profile = {
     scores: Score[];
     skills: (Sample & { group: string; items: string[] })[];
     interests: (Sample & { icon: IconName; title: string; text: string })[];
-    contact: { email: string; links: { label: string; url: string }[] };
+    contact: { email: string; socials: Social[] };
 };
 
 export const profile: Profile = {
@@ -69,8 +78,12 @@ export const profile: Profile = {
 
     facts: [
         { label: "Định hướng", value: "AI, Security" },
-        { label: "Học vấn", value: "Tên trường", sample: true },
-        { label: "Nơi ở", value: "Thành phố", sample: true },
+        {
+            label: "Học vấn",
+            value: "University of Information Technology (Next year)",
+            sample: false,
+        },
+        { label: "Nơi ở", value: "Thành phố Hồ Chí Minh", sample: false },
     ],
 
     // Mới nhất đặt trước. Có thể thêm tags: [...] và color: '#...' cho từng mục
@@ -97,14 +110,14 @@ export const profile: Profile = {
             title: "Công nghệ thông tin",
             place: "Passerelles Numériques Vietnam",
             text: "Chứng chỉ về AI hoặc bảo mật mà bạn có.",
-            sample: true,
+            sample: false,
         },
         {
             time: "2018 - 2021",
             title: "Kĩ thuật điện tử - viễn thông",
             place: "Đại học bách khoa Đà Nẵng",
             text: "Chuyên ngành, GPA, đồ án hoặc giải thưởng.",
-            sample: true,
+            sample: false,
         },
     ],
 
@@ -114,7 +127,7 @@ export const profile: Profile = {
             title: "Portfolio",
             sub: "Trang web này",
             badge: "ĐANG LÀM",
-            color: "#3DE8FF",
+            color: "#20C20E",
             art: "web",
             image: "/projects/portfolio.webp",
             mobileImage: "/projects/portfolio-mobile.webp",
@@ -125,7 +138,7 @@ export const profile: Profile = {
         {
             title: "Dự án AI",
             sub: "Mô tả một dòng",
-            color: "#A77DFF",
+            color: "#3DE8FF",
             art: "ai",
             text: "Bài toán là gì, bạn dùng mô hình nào, kết quả ra sao.",
             tags: ["Công nghệ 1", "Công nghệ 2"],
@@ -149,7 +162,7 @@ export const profile: Profile = {
         {
             title: "Dự án 1",
             sub: "Vai trò, năm",
-            color: "#A77DFF",
+            color: "#20C20E",
             art: "ai",
             link: "",
             sample: true,
@@ -245,6 +258,32 @@ export const profile: Profile = {
 
     contact: {
         email: "pddat2602@gmail.com",
-        links: [{ label: "GitHub", url: "https://github.com/Segfaultk1d" }],
+        // Điền link đầy đủ vào url. Để trống thì bản đăng lên mạng sẽ ẩn icon đó.
+        socials: [
+            {
+                network: "facebook",
+                url: "https://www.facebook.com/datpahm2602/",
+            }, // https://facebook.com/ten-cua-ban
+            {
+                network: "x",
+                url: "https://x.com/Segfaultk1d",
+            }, // https://x.com/ten-cua-ban
+            {
+                network: "telegram",
+                url: "https://t.me/datpahm2602",
+            }, // https://t.me/ten-cua-ban
+            {
+                network: "instagram",
+                url: "https://www.instagram.com/datpahm2503/",
+            }, // https://instagram.com/ten-cua-ban
+            {
+                network: "threads",
+                url: "https://www.threads.com/@datpahm2602",
+            }, // https://www.threads.com/@ten-cua-ban
+            {
+                network: "github",
+                url: "https://github.com/Segfaultk1d",
+            },
+        ],
     },
 };

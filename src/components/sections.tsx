@@ -9,6 +9,7 @@ import { Decode } from './Decode';
 import { Portrait } from './Portrait';
 import { ProjectScreen } from './ProjectScreen';
 import { ProjectSlots } from './ProjectSlots';
+import { SocialLinks } from './SocialLinks';
 import { Tag } from './Tag';
 
 function Section({ id, children }: { id: SectionId; children: ReactNode }) {
@@ -152,14 +153,13 @@ export function Interests() {
 }
 
 export function Contact() {
-  const { email, links } = profile.contact;
+  const { email, socials } = profile.contact;
   return (
     <Section id="contact">
       <p>Có dự án, câu hỏi hay chỉ muốn chào một tiếng, cứ viết cho mình.</p>
       <a className="mail" href={`mailto:${email}`}>{email}</a>
-      <CopyEmail email={email}>
-        {links.map(l => <a key={l.url} className="btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
-      </CopyEmail>
+      <CopyEmail email={email} />
+      <SocialLinks socials={socials} />
     </Section>
   );
 }

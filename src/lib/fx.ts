@@ -1,9 +1,10 @@
 /* Trạng thái hiệu ứng dùng chung: chuyển động, âm thanh, FPS. */
 import { useSyncExternalStore } from 'react';
 
-type Fx = { motion: boolean; sound: boolean; fps: number | null };
+/* ready: màn nhiễu tivi đã tan, hiệu ứng chữ có thể bắt đầu */
+type Fx = { motion: boolean; sound: boolean; fps: number | null; ready: boolean };
 
-const initial: Fx = { motion: true, sound: false, fps: null };
+const initial: Fx = { motion: true, sound: false, fps: null, ready: false };
 let state = initial;
 const listeners = new Set<() => void>();
 
@@ -20,6 +21,7 @@ const subscribe = (l: () => void) => {
 export const useFx = <K extends keyof Fx>(key: K): Fx[K] =>
   useSyncExternalStore(subscribe, () => state[key], () => initial[key]);
 
+export const setReady = () => { if (!state.ready) set({ ready: true }); };
 export const setFps = (fps: number | null) => set({ fps });
 
 export function loadMotion() {

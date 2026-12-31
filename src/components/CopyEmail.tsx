@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 
-export function CopyEmail({ email, children }: { email: string; children: ReactNode }) {
+export function CopyEmail({ email }: { email: string }) {
   const [status, setStatus] = useState('');
 
   useEffect(() => {
@@ -24,7 +24,6 @@ export function CopyEmail({ email, children }: { email: string; children: ReactN
     <>
       <div className="cta">
         <button className="btn solid" onClick={copy}>Chép email</button>
-        {children}
       </div>
       <p className="status" role="status">{status}</p>
     </>

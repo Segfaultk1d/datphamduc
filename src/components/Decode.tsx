@@ -9,12 +9,13 @@ const POOL = 'ABCDEFGHKLMNPRSTUXYZ0123456789#%&<>/';
 export function Decode({ text, className = '', glitch = false }: { text: string; className?: string; glitch?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const motion = useFx('motion');
+  const ready = useFx('ready');
   const done = useRef(false);
   const [shown, setShown] = useState(text);
   const [ending, setEnding] = useState(false);
 
   useEffect(() => {
-    if (!motion || done.current) return;
+    if (!motion || !ready || done.current) return;
     let iv: ReturnType<typeof setInterval> | undefined;
     let end: ReturnType<typeof setTimeout> | undefined;
     const io = new IntersectionObserver(([entry]) => {
@@ -43,7 +44,7 @@ export function Decode({ text, className = '', glitch = false }: { text: string;
       setShown(text);
       setEnding(false);
     };
-  }, [motion, text]);
+  }, [motion, ready, text]);
 
   return <span ref={ref} className={`${className} ${glitch || ending ? 'glitch-t' : ''}`.trim()}>{shown}</span>;
 }

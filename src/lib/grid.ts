@@ -7,7 +7,7 @@ type Packet = { x: number; y: number; v: number; end: number; color: string; t: 
 
 export function createGrid(cv: HTMLCanvasElement, onFps: (fps: number | null) => void) {
   const cx = cv.getContext('2d')!;
-  const COLORS = ['#5CFFB0', '#FF3D5A', '#3DE8FF', '#FFC23D'];
+  const COLORS = ['#00FF00', '#20C20E', '#FF3D5A', '#FFC23D'];
   const GAP = 46;
   const WAVE_SPEED = 620; // px mỗi giây
   const WAVE_GAP = 62; // khoảng cách giữa các gợn
@@ -92,7 +92,7 @@ export function createGrid(cv: HTMLCanvasElement, onFps: (fps: number | null) =>
   function draw() {
     cx.clearRect(0, 0, W, H);
     const glow = cx.createRadialGradient(W / 2, H * .5, 0, W / 2, H * .5, Math.max(W, H) * .5);
-    glow.addColorStop(0, 'rgba(32,34,120,.32)'); glow.addColorStop(1, 'rgba(32,34,120,0)');
+    glow.addColorStop(0, 'rgba(32,194,14,.07)'); glow.addColorStop(1, 'rgba(32,194,14,0)');
     cx.fillStyle = glow; cx.fillRect(0, 0, W, H);
 
     // các đoạn đứng yên vẽ mờ một lượt, đoạn bị kéo thì sáng lên
@@ -108,9 +108,9 @@ export function createGrid(cv: HTMLCanvasElement, onFps: (fps: number | null) =>
       if (c < cols - 1) link(nodes[r * cols + c + 1], (c + 1) * GAP, r * GAP);
       if (r < rows - 1) link(nodes[(r + 1) * cols + c], c * GAP, (r + 1) * GAP);
     }
-    cx.strokeStyle = 'rgba(120,130,255,.085)'; cx.stroke(calm);
-    cx.strokeStyle = 'rgba(92,255,176,.22)'; cx.stroke(warm);
-    cx.strokeStyle = 'rgba(92,255,176,.42)'; cx.stroke(hot);
+    cx.strokeStyle = 'rgba(32,194,14,.13)'; cx.stroke(calm);
+    cx.strokeStyle = 'rgba(32,194,14,.4)'; cx.stroke(warm);
+    cx.strokeStyle = 'rgba(0,255,0,.45)'; cx.stroke(hot);
 
     cx.globalCompositeOperation = 'lighter';
     cx.lineWidth = 2;

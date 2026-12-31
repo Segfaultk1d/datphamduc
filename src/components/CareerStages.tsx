@@ -5,7 +5,7 @@ import type { Entry } from '@/data/profile';
 import { blip } from '@/lib/fx';
 import { Tag } from './Tag';
 
-const PALETTE = ['#3D9BFF', '#FF7A2F', '#A77DFF', '#5CFFB0', '#FFC23D', '#FF3D5A'];
+const PALETTE = ['#20C20E', '#FFC23D', '#3DE8FF', '#FF3D5A'];
 const ROW = 76; // khớp grid-auto-rows của .rail
 
 export function CareerStages({ jobs }: { jobs: Entry[] }) {

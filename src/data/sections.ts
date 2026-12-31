@@ -7,7 +7,7 @@ export const SECTIONS = [
   { id: 'projects', title: 'Dự án đang làm', nav: 'Dự án', color: 'cyan' },
   { id: 'done', title: 'Dự án đã làm', nav: '', color: 'red' },
   { id: 'skills', title: 'Kỹ năng', nav: 'Kỹ năng', color: '' },
-  { id: 'work', title: 'Kinh nghiệm', nav: 'Kinh nghiệm', color: 'violet' },
+  { id: 'work', title: 'Kinh nghiệm', nav: 'Kinh nghiệm', color: '' },
   { id: 'scores', title: 'High score', nav: '', color: 'amber' },
   { id: 'education', title: 'Học vấn', nav: '', color: '' },
   { id: 'interests', title: 'Sở thích', nav: 'Sở thích', color: 'amber' },
