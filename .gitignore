@@ -424,3 +424,12 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Khoá API và mật khẩu, không bao giờ commit
+.env*
+!.env.example
