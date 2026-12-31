@@ -4,6 +4,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import type { NowProject } from '@/data/profile';
 import { asset } from '@/lib/asset';
 import { blip } from '@/lib/fx';
+import { useContent } from '@/lib/lang';
 import { ProjectScreen } from './ProjectScreen';
 import { Tag } from './Tag';
 
@@ -11,6 +12,7 @@ const color = (c: string, dx = 40) => ({ '--c': c, '--dx': `${dx}px` }) as CSSPr
 
 export function ProjectSlots({ projects }: { projects: NowProject[] }) {
   const [{ current, dx, moved }, setState] = useState({ current: 0, dx: 40, moved: false });
+  const { ui } = useContent();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const go = (i: number) => {
@@ -30,7 +32,7 @@ export function ProjectSlots({ projects }: { projects: NowProject[] }) {
   if (!projects.length) return null;
   return (
     <div className="slots" style={color(projects[current].color)}>
-      <div className="slot-tabs" role="tablist" aria-label="Dự án đang làm" onKeyDown={onKeyDown}>
+      <div className="slot-tabs" role="tablist" aria-label={ui.currentProjects} onKeyDown={onKeyDown}>
         {projects.map((p, i) => (
           <button
             key={i}
@@ -62,12 +64,12 @@ export function ProjectSlots({ projects }: { projects: NowProject[] }) {
               {p.badge && <span className="live">{p.badge}</span>}
               <p>{p.text}</p>
               <ul className="scope">{p.tags.map(t => <li key={t}>{t}</li>)}</ul>
-              {p.link && <a className="more" href={p.link} target="_blank" rel="noopener">Xem dự án</a>}
+              {p.link && <a className="more" href={p.link} target="_blank" rel="noopener">{ui.viewProject}</a>}
             </div>
             <div className="slide">
               <div className="devices">
                 <ProjectScreen project={p} />
-                {p.mobileImage && <img className="phone" src={asset(p.mobileImage)} alt={`${p.title} trên điện thoại`} loading="lazy" />}
+                {p.mobileImage && <img className="phone" src={asset(p.mobileImage)} alt={`${p.title} ${ui.onPhone}`} loading="lazy" />}
               </div>
             </div>
           </div>

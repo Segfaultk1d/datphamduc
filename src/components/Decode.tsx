@@ -5,17 +5,18 @@ import { blip, useFx } from '@/lib/fx';
 
 const POOL = 'ABCDEFGHKLMNPRSTUXYZ0123456789#%&<>/';
 
-/* Chữ chạy ký tự ngẫu nhiên rồi glitch, một lần khi cuộn tới. */
+/* Chữ chạy ký tự ngẫu nhiên rồi glitch, một lần khi cuộn tới và mỗi khi đổi chữ. */
 export function Decode({ text, className = '', glitch = false }: { text: string; className?: string; glitch?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const motion = useFx('motion');
   const ready = useFx('ready');
-  const done = useRef(false);
+  const done = useRef(''); // chữ đã chạy xong hiệu ứng; đổi ngôn ngữ thì chạy lại
   const [shown, setShown] = useState(text);
   const [ending, setEnding] = useState(false);
 
   useEffect(() => {
-    if (!motion || !ready || done.current) return;
+    setShown(text);
+    if (!motion || !ready || done.current === text) return;
     let iv: ReturnType<typeof setInterval> | undefined;
     let end: ReturnType<typeof setTimeout> | undefined;
     const io = new IntersectionObserver(([entry]) => {
@@ -29,7 +30,7 @@ export function Decode({ text, className = '', glitch = false }: { text: string;
           return;
         }
         clearInterval(iv);
-        done.current = true;
+        done.current = text;
         setShown(text);
         setEnding(true);
         blip(1320);

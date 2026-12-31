@@ -1,7 +1,9 @@
+'use client';
+
 import type { CSSProperties, ReactNode } from 'react';
-import { profile } from '@/data/profile';
-import { SECTIONS, type SectionId } from '@/data/sections';
+import type { SectionId } from '@/data/sections';
 import { asset } from '@/lib/asset';
+import { useContent } from '@/lib/lang';
 import { Hood, PixelIcon } from './art';
 import { CareerStages } from './CareerStages';
 import { CopyEmail } from './CopyEmail';
@@ -13,10 +15,11 @@ import { SocialLinks } from './SocialLinks';
 import { Tag } from './Tag';
 
 function Section({ id, children }: { id: SectionId; children: ReactNode }) {
-  const i = SECTIONS.findIndex(s => s.id === id);
+  const { sections } = useContent();
+  const i = sections.findIndex(s => s.id === id);
   return (
-    <section id={id} className={SECTIONS[i].color}>
-      <h2><i>0{i + 1}</i><Decode text={SECTIONS[i].title} /></h2>
+    <section id={id} className={sections[i].color}>
+      <h2><i>0{i + 1}</i><Decode text={sections[i].title} /></h2>
       {children}
     </section>
   );
@@ -26,12 +29,13 @@ function Section({ id, children }: { id: SectionId; children: ReactNode }) {
 const rich = (s: string) => s.split('**').map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
 
 export function About() {
+  const { profile, ui } = useContent();
   return (
     <Section id="about">
       <div className="about">
         <Portrait>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {profile.avatar ? <img src={asset(profile.avatar)} alt={`Ảnh của ${profile.name.last}`} /> : <Hood />}
+          {profile.avatar ? <img src={asset(profile.avatar)} alt={`${ui.photoOf} ${profile.name.last}`} /> : <Hood label={ui.hoodArt} />}
         </Portrait>
         <div>
           <div className="prose">{profile.about.map(t => <p key={t}>{rich(t)}</p>)}</div>
@@ -45,10 +49,12 @@ export function About() {
 }
 
 export function NowProjects() {
+  const { profile } = useContent();
   return <Section id="projects"><ProjectSlots projects={profile.nowProjects} /></Section>;
 }
 
 export function DoneProjects() {
+  const { profile } = useContent();
   return (
     <Section id="done">
       <div className="levels">
@@ -75,6 +81,7 @@ export function DoneProjects() {
 
 /* Kinh nghiệm bên trái, High score và Học vấn bên phải */
 export function Career() {
+  const { profile } = useContent();
   const [top, ...rest] = profile.scores;
   return (
     <div className="duo">
@@ -126,6 +133,7 @@ export function Career() {
 }
 
 export function Skills() {
+  const { profile } = useContent();
   return (
     <Section id="skills">
       <div className="skills">
@@ -141,6 +149,7 @@ export function Skills() {
 }
 
 export function Interests() {
+  const { profile } = useContent();
   return (
     <Section id="interests">
       <ul className="interests">
@@ -153,13 +162,24 @@ export function Interests() {
 }
 
 export function Contact() {
+  const { profile, ui } = useContent();
   const { email, socials } = profile.contact;
   return (
     <Section id="contact">
-      <p>Có dự án, câu hỏi hay chỉ muốn chào một tiếng, cứ viết cho mình.</p>
+      <p>{ui.contactIntro}</p>
       <a className="mail" href={`mailto:${email}`}>{email}</a>
       <CopyEmail email={email} />
       <SocialLinks socials={socials} />
     </Section>
   );
+}
+
+export function SkipLink() {
+  const { ui } = useContent();
+  return <a className="skip" href="#main">{ui.skip}</a>;
+}
+
+export function Footer() {
+  const { profile: { name }, ui } = useContent();
+  return <footer><span>© {name.first} {name.last}</span><a href="#top">{ui.toTop}</a></footer>;
 }

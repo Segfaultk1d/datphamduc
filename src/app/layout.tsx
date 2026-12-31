@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { introScript } from '@/lib/intro';
 import { profile } from '@/data/profile';
+import { localize } from '@/lib/localize';
 import './fonts.css';
 import './globals.css';
 
 const fullName = `${profile.name.first} ${profile.name.last}`;
-const title = `${fullName} · ${profile.role}`;
+const title = `${fullName} · ${localize(profile.role, 'vi')}`;
 const description = `Portfolio của ${fullName}: AI, bảo mật, dự án, học vấn và cách liên hệ.`;
 
 export const metadata: Metadata = { title, description, openGraph: { type: 'website', title, description } };

@@ -29,7 +29,11 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));background:rgba(2,4,2,.9);border-bottom:1px solid var(--edge)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 15px var(--display)}
 .brand svg{width:34px;height:34px;fill:none;stroke:var(--mint);stroke-width:18;filter:drop-shadow(3px -3px 0 var(--red))}
-nav{display:flex;gap:24px}
+nav{display:flex;gap:24px;margin-left:auto}
+.lang{order:1;display:flex;height:36px;padding:0;border:1px solid color-mix(in srgb,var(--mint) 60%,transparent);font:700 13px var(--mono)}
+.lang span{display:grid;place-items:center;width:38px;color:var(--dim)}
+.lang .on{background:var(--mint);color:var(--ink);box-shadow:0 0 14px color-mix(in srgb,var(--mint) 60%,transparent)}
+.lang:hover{border-color:var(--neon)}
 nav a{text-decoration:none;color:var(--dim);font-weight:600;font-size:15px;padding:10px 0;white-space:nowrap}
 nav i{font:12px var(--mono);margin-right:6px;opacity:.75}
 nav a:hover,nav a.on{color:var(--text);text-shadow:0 0 14px var(--cyan)}
@@ -256,7 +260,8 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
   .stage{min-height:380px}
   .interests{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:900px){
+@media(max-width:1060px){
+  .lang{order:0;height:44px;margin-left:auto}
   .burger{display:block}
   nav{display:none;position:absolute;inset:64px 0 auto;flex-direction:column;gap:0;padding:8px 20px 20px;background:var(--ink);border-bottom:1px solid var(--mint)}
   nav.open{display:flex}
@@ -265,6 +270,10 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
 @media(max-width:680px){
   .about,.slot,.levels{grid-template-columns:minmax(0,1fr)}
   .portrait{max-width:230px}
+  .top{gap:10px}
+  .brand{gap:8px;font-size:13px;white-space:nowrap}
+  .lang span{width:32px}
+  .burger{padding:0 12px}
   .career{grid-template-columns:80px minmax(0,1fr)}
   .rail button{padding-left:12px;gap:10px;font-size:13px}
   .rail button::before{left:16.5px}

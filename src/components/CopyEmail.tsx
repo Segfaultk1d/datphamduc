@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useContent } from '@/lib/lang';
 
 export function CopyEmail({ email }: { email: string }) {
+  const { ui } = useContent();
   const [status, setStatus] = useState('');
 
   useEffect(() => {
@@ -14,16 +16,16 @@ export function CopyEmail({ email }: { email: string }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      setStatus('Đã chép email.');
+      setStatus(ui.copied);
     } catch {
-      setStatus('Trình duyệt không cho chép, bạn hãy chọn email ở trên.');
+      setStatus(ui.copyFailed);
     }
   };
 
   return (
     <>
       <div className="cta">
-        <button className="btn solid" onClick={copy}>Chép email</button>
+        <button className="btn solid" onClick={copy}>{ui.copyEmail}</button>
       </div>
       <p className="status" role="status">{status}</p>
     </>

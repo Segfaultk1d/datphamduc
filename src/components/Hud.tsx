@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useContent } from '@/lib/lang';
 import { toggleMotion, toggleSound, useFx } from '@/lib/fx';
 
 function Clock() {
@@ -15,14 +16,15 @@ function Clock() {
 }
 
 export function Hud() {
+  const { ui } = useContent();
   const fps = useFx('fps'), sound = useFx('sound'), motion = useFx('motion');
   return (
     <div className="hud">
       <span><b>{fps ?? '--'}</b> FPS</span>
       <Clock />
       <span className="toggles">
-        <button aria-pressed={sound} onClick={toggleSound}>Âm thanh</button>
-        <button aria-pressed={motion} onClick={toggleMotion}>Chuyển động</button>
+        <button aria-pressed={sound} onClick={toggleSound}>{ui.sound}</button>
+        <button aria-pressed={motion} onClick={toggleMotion}>{ui.motion}</button>
       </span>
     </div>
   );

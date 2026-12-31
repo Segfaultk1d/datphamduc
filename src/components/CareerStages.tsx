@@ -3,6 +3,7 @@
 import { useState, type CSSProperties, type KeyboardEvent } from 'react';
 import type { Entry } from '@/data/profile';
 import { blip } from '@/lib/fx';
+import { useContent } from '@/lib/lang';
 import { Tag } from './Tag';
 
 const PALETTE = ['#20C20E', '#FFC23D', '#3DE8FF', '#FF3D5A'];
@@ -10,6 +11,7 @@ const ROW = 76; // khớp grid-auto-rows của .rail
 
 export function CareerStages({ jobs }: { jobs: Entry[] }) {
   const [{ current, dx, moved }, setState] = useState({ current: 0, dx: 40, moved: false });
+  const { ui } = useContent();
   const style = (i: number) => ({ '--c': jobs[i].color ?? PALETTE[i % PALETTE.length], '--dx': `${dx}px` }) as CSSProperties;
 
   const go = (i: number) => {
@@ -28,10 +30,10 @@ export function CareerStages({ jobs }: { jobs: Entry[] }) {
   return (
     <div className="career" style={style(current)} onKeyDown={onKeyDown}>
       <div className="bar">
-        <button aria-label="Công việc mới hơn" disabled={current === 0} onClick={() => go(current - 1)}>
+        <button aria-label={ui.newerJob} disabled={current === 0} onClick={() => go(current - 1)}>
           <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M9 0v10L1 5z" /></svg>
         </button>
-        <button aria-label="Công việc trước đó" disabled={current === jobs.length - 1} onClick={() => go(current + 1)}>
+        <button aria-label={ui.olderJob} disabled={current === jobs.length - 1} onClick={() => go(current + 1)}>
           <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l8-5z" /></svg>
         </button>
         <span>{current + 1} / {jobs.length}</span>

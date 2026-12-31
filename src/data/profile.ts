@@ -5,38 +5,42 @@
  * Mục nào có `sample: true` là dữ liệu mẫu và sẽ hiện nhãn "MẪU" trên trang.
  * Điền thông tin thật xong thì xoá dòng `sample: true`.
  * Mọi thứ trong file này đều công khai với người xem web, đừng ghi thông tin riêng tư.
+ *
+ * Hai ngôn ngữ: viết "chữ" nếu dùng chung, hoặc { vi: "tiếng Việt", en: "English" } nếu khác nhau.
  */
+import type { Localized, Text } from "@/lib/localize";
+
 export type IconName = "game" | "music" | "book" | "flag";
 export type ArtName = "web" | "ai" | "security";
 type Sample = { sample?: boolean };
-export type Entry = Sample & {
-    time: string;
-    title: string;
-    place: string;
-    text: string;
-    tags?: string[];
+type EntryData = Sample & {
+    time: Text;
+    title: Text;
+    place: Text;
+    text: Text;
+    tags?: Text[];
     color?: string;
 };
 type ProjectBase = Sample & {
-    title: string;
-    sub: string; // một dòng ngắn dưới tên
+    title: Text;
+    sub: Text; // một dòng ngắn dưới tên
     color: string;
     art: ArtName; // hình vẽ thay thế khi chưa có ảnh
     image?: string; // ảnh chụp màn hình, ví dụ '/projects/ten-anh.webp' (đặt trong public/projects)
     link: string;
 };
-export type NowProject = ProjectBase & {
-    badge?: string; // ví dụ 'LIVE'
-    text: string;
-    tags: string[];
+type NowProjectData = ProjectBase & {
+    badge?: Text; // ví dụ 'LIVE'
+    text: Text;
+    tags: Text[];
     mobileImage?: string; // ảnh dọc, hiện trong khung điện thoại
 };
-export type Score = Sample & {
-    title: string;
-    text: string;
-    result: string;
+type Score = Sample & {
+    title: Text;
+    text: Text;
+    result: Text;
     link?: string;
-    badges?: string[]; // chỉ hiện ở mục đầu tiên (khung vàng)
+    badges?: Text[]; // chỉ hiện ở mục đầu tiên (khung vàng)
 };
 
 export type SocialName =
@@ -48,58 +52,62 @@ export type SocialName =
     | "github";
 export type Social = { network: SocialName; url: string };
 
-export type Profile = {
+export type ProfileData = {
     name: { first: string; last: string };
-    role: string;
+    role: Text;
     tagline: string;
     avatar: string;
-    about: string[];
-    facts: (Sample & { label: string; value: string })[];
-    work: Entry[];
-    education: Entry[];
-    nowProjects: NowProject[];
+    about: Text[];
+    facts: (Sample & { label: Text; value: Text })[];
+    work: EntryData[];
+    education: EntryData[];
+    nowProjects: NowProjectData[];
     doneProjects: ProjectBase[];
     scores: Score[];
-    skills: (Sample & { group: string; items: string[] })[];
-    interests: (Sample & { icon: IconName; title: string; text: string })[];
+    skills: (Sample & { group: Text; items: Text[] })[];
+    interests: (Sample & { icon: IconName; title: Text; text: Text })[];
     contact: { email: string; socials: Social[] };
 };
 
-export const profile: Profile = {
+// Kiểu dữ liệu sau khi đã chọn ngôn ngữ, dùng trong các component
+export type Entry = Localized<EntryData>;
+export type NowProject = Localized<NowProjectData>;
+
+export const profile: ProfileData = {
     name: { first: "Phạm Đức", last: "Đạt" },
     role: "AI & Security",
     tagline: "Train the model. Break the system.", // chỉ dùng chữ không dấu (font pixel không có dấu)
     avatar: "", // ví dụ '/avatar.jpg' (file đặt trong thư mục public); để trống thì hiện hình neon
 
     about: [
-        "Xin chào, mình là **Phạm Đức Đạt**. Mình theo đuổi công nghệ với hai hướng chính: **trí tuệ nhân tạo** và **bảo mật**.",
-        "Mình thích tìm hiểu một hệ thống hoạt động ra sao, rồi tìm xem nó có thể hỏng ở đâu.",
+        { vi: "Xin chào, mình là **Phạm Đức Đạt**. Mình theo đuổi công nghệ với hai hướng chính: **trí tuệ nhân tạo** và **bảo mật**.", en: "Hi, I'm **Phạm Đức Đạt**. I work in technology with two main interests: **artificial intelligence** and **security**." },
+        { vi: "Mình thích tìm hiểu một hệ thống hoạt động ra sao, rồi tìm xem nó có thể hỏng ở đâu.", en: "I like figuring out how a system works, then finding where it can break." },
     ],
 
     facts: [
-        { label: "Định hướng", value: "AI, Security" },
+        { label: { vi: "Định hướng", en: "Focus" }, value: "AI, Security" },
         {
-            label: "Học vấn",
+            label: { vi: "Học vấn", en: "Education" },
             value: "University of Information Technology (Next year)",
             sample: false,
         },
-        { label: "Nơi ở", value: "Thành phố Hồ Chí Minh", sample: false },
+        { label: { vi: "Nơi ở", en: "Location" }, value: { vi: "Thành phố Hồ Chí Minh", en: "Ho Chi Minh City" }, sample: false },
     ],
 
     // Mới nhất đặt trước. Có thể thêm tags: [...] và color: '#...' cho từng mục
     work: [
         {
-            time: "4/2026 - nay",
+            time: { vi: "4/2026 - nay", en: "4/2026 - now" },
             title: "AI Engineer",
             place: "Collaboration Better The World (CBTW)",
-            text: "Mô tả ngắn việc bạn làm và kết quả nổi bật nhất.",
+            text: { vi: "Mô tả ngắn việc bạn làm và kết quả nổi bật nhất.", en: "A short description of what you do and your best result." },
             sample: true,
         },
         {
             time: "6/2025 - 9/2025",
             title: "Intern",
             place: "Nab Innovation Center Vietnam (NAB)",
-            text: "Bạn đã học được gì, đã đóng góp gì cho nhóm.",
+            text: { vi: "Bạn đã học được gì, đã đóng góp gì cho nhóm.", en: "What you learned and what you contributed to the team." },
             sample: true,
         },
     ],
@@ -107,16 +115,16 @@ export const profile: Profile = {
     education: [
         {
             time: "2023 - 2026",
-            title: "Công nghệ thông tin",
+            title: { vi: "Công nghệ thông tin", en: "Information Technology" },
             place: "Passerelles Numériques Vietnam",
-            text: "Chứng chỉ về AI hoặc bảo mật mà bạn có.",
+            text: { vi: "Chứng chỉ về AI hoặc bảo mật mà bạn có.", en: "Your AI or security certificates." },
             sample: false,
         },
         {
             time: "2018 - 2021",
-            title: "Kĩ thuật điện tử - viễn thông",
-            place: "Đại học bách khoa Đà Nẵng",
-            text: "Chuyên ngành, GPA, đồ án hoặc giải thưởng.",
+            title: { vi: "Kĩ thuật điện tử - viễn thông", en: "Electronics and Telecommunications Engineering" },
+            place: { vi: "Đại học bách khoa Đà Nẵng", en: "Danang University of Science and Technology" },
+            text: { vi: "Chuyên ngành, GPA, đồ án hoặc giải thưởng.", en: "Major, GPA, thesis or awards." },
             sample: false,
         },
     ],
@@ -125,33 +133,33 @@ export const profile: Profile = {
     nowProjects: [
         {
             title: "Portfolio",
-            sub: "Trang web này",
-            badge: "ĐANG LÀM",
+            sub: { vi: "Trang web này", en: "This website" },
+            badge: { vi: "ĐANG LÀM", en: "IN PROGRESS" },
             color: "#20C20E",
             art: "web",
             image: "/projects/portfolio.webp",
             mobileImage: "/projects/portfolio-mobile.webp",
-            text: "Chính là trang web này. Lưới nền là mô phỏng lò xo vẽ trực tiếp bằng canvas.",
+            text: { vi: "Chính là trang web này. Lưới nền là mô phỏng lò xo vẽ trực tiếp bằng canvas.", en: "The site you are on. The background grid is a spring simulation drawn live on canvas." },
             tags: ["Next.js", "React", "TypeScript"],
             link: "https://github.com/Segfaultk1d/datphamduc",
         },
         {
-            title: "Dự án AI",
-            sub: "Mô tả một dòng",
+            title: { vi: "Dự án AI", en: "AI project" },
+            sub: { vi: "Mô tả một dòng", en: "One-line description" },
             color: "#3DE8FF",
             art: "ai",
-            text: "Bài toán là gì, bạn dùng mô hình nào, kết quả ra sao.",
-            tags: ["Công nghệ 1", "Công nghệ 2"],
+            text: { vi: "Bài toán là gì, bạn dùng mô hình nào, kết quả ra sao.", en: "The problem, the model you used and how it turned out." },
+            tags: [{ vi: "Công nghệ 1", en: "Technology 1" }, { vi: "Công nghệ 2", en: "Technology 2" }],
             link: "",
             sample: true,
         },
         {
-            title: "Dự án bảo mật",
-            sub: "Mô tả một dòng",
+            title: { vi: "Dự án bảo mật", en: "Security project" },
+            sub: { vi: "Mô tả một dòng", en: "One-line description" },
             color: "#FF3D5A",
             art: "security",
-            text: "Công cụ, bài viết CTF hoặc nghiên cứu lỗ hổng của bạn.",
-            tags: ["Công nghệ 1", "Công nghệ 2"],
+            text: { vi: "Công cụ, bài viết CTF hoặc nghiên cứu lỗ hổng của bạn.", en: "Your tool, CTF write-up or vulnerability research." },
+            tags: [{ vi: "Công nghệ 1", en: "Technology 1" }, { vi: "Công nghệ 2", en: "Technology 2" }],
             link: "",
             sample: true,
         },
@@ -160,24 +168,24 @@ export const profile: Profile = {
     // Dự án đã làm: mỗi dự án là một LV. Ảnh dài sẽ tự cuộn khi rê chuột vào.
     doneProjects: [
         {
-            title: "Dự án 1",
-            sub: "Vai trò, năm",
+            title: { vi: "Dự án 1", en: "Project 1" },
+            sub: { vi: "Vai trò, năm", en: "Role, year" },
             color: "#20C20E",
             art: "ai",
             link: "",
             sample: true,
         },
         {
-            title: "Dự án 2",
-            sub: "Vai trò, năm",
+            title: { vi: "Dự án 2", en: "Project 2" },
+            sub: { vi: "Vai trò, năm", en: "Role, year" },
             color: "#3DE8FF",
             art: "web",
             link: "",
             sample: true,
         },
         {
-            title: "Dự án 3",
-            sub: "Vai trò, năm",
+            title: { vi: "Dự án 3", en: "Project 3" },
+            sub: { vi: "Vai trò, năm", en: "Role, year" },
             color: "#FFC23D",
             art: "security",
             link: "",
@@ -189,27 +197,27 @@ export const profile: Profile = {
     scores: [
         {
             title: "LeetCode",
-            text: "Số bài đã giải theo độ khó.",
+            text: { vi: "Số bài đã giải theo độ khó.", en: "Problems solved by difficulty." },
             result: "New high score!",
             badges: ["Easy --", "Medium --", "Hard --"],
             sample: true,
         },
         {
-            title: "Giải CTF 1",
-            text: "Tên đội, năm",
-            result: "Hạng --",
+            title: { vi: "Giải CTF 1", en: "CTF event 1" },
+            text: { vi: "Tên đội, năm", en: "Team name, year" },
+            result: { vi: "Hạng --", en: "Rank --" },
             sample: true,
         },
         {
-            title: "Giải CTF 2",
-            text: "Tên đội, năm",
-            result: "Hạng --",
+            title: { vi: "Giải CTF 2", en: "CTF event 2" },
+            text: { vi: "Tên đội, năm", en: "Team name, year" },
+            result: { vi: "Hạng --", en: "Rank --" },
             sample: true,
         },
         {
-            title: "Bài CTF tâm đắc",
-            text: "Thể loại, link write-up",
-            result: "-- điểm",
+            title: { vi: "Bài CTF tâm đắc", en: "Favorite CTF challenge" },
+            text: { vi: "Thể loại, link write-up", en: "Category, write-up link" },
+            result: { vi: "-- điểm", en: "-- pts" },
             sample: true,
         },
     ],
@@ -225,7 +233,7 @@ export const profile: Profile = {
             items: ["Web security", "Reverse engineering", "CTF", "Network"],
             sample: true,
         },
-        { group: "Công cụ", items: ["Linux", "Git", "Docker"], sample: true },
+        { group: { vi: "Công cụ", en: "Tools" }, items: ["Linux", "Git", "Docker"], sample: true },
     ],
 
     // icon: 'game' | 'music' | 'book' | 'flag'
@@ -233,25 +241,25 @@ export const profile: Profile = {
         {
             icon: "flag",
             title: "CTF",
-            text: "Giải đố bảo mật cuối tuần.",
+            text: { vi: "Giải đố bảo mật cuối tuần.", en: "Security puzzles on weekends." },
             sample: true,
         },
         {
             icon: "game",
             title: "Game",
-            text: "Tựa game bạn thích nhất.",
+            text: { vi: "Tựa game bạn thích nhất.", en: "Your favorite game." },
             sample: true,
         },
         {
             icon: "music",
-            title: "Âm nhạc",
-            text: "Thể loại bạn hay nghe.",
+            title: { vi: "Âm nhạc", en: "Music" },
+            text: { vi: "Thể loại bạn hay nghe.", en: "The genre you listen to most." },
             sample: true,
         },
         {
             icon: "book",
-            title: "Đọc sách",
-            text: "Cuốn sách bạn muốn giới thiệu.",
+            title: { vi: "Đọc sách", en: "Reading" },
+            text: { vi: "Cuốn sách bạn muốn giới thiệu.", en: "A book you would recommend." },
             sample: true,
         },
     ],

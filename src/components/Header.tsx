@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SECTIONS } from "@/data/sections";
+import { useContent } from "@/lib/lang";
+import { LangSwitch } from "./LangSwitch";
 
 export function Header() {
+    const { sections, ui } = useContent();
     const [open, setOpen] = useState(false);
     const [current, setCurrent] = useState("");
     const burger = useRef<HTMLButtonElement>(null);
@@ -42,12 +45,13 @@ export function Header() {
 
     return (
         <header className="top">
-            <a className="brand" href="#top" aria-label="Về đầu trang">
+            <a className="brand" href="#top" aria-label={ui.toTop}>
                 <svg viewBox="0 0 400 400" aria-hidden="true">
                     <use href="#emblem" />
                 </svg>
                 <span>Phạm Đức Đạt</span>
             </a>
+            <LangSwitch />
             <button
                 ref={burger}
                 className="burger"
@@ -55,10 +59,10 @@ export function Header() {
                 aria-controls="nav"
                 onClick={() => setOpen(!open)}
             >
-                {open ? "Đóng" : "Menu"}
+                {open ? ui.close : ui.menu}
             </button>
-            <nav id="nav" aria-label="Chính" className={open ? "open" : ""}>
-                {SECTIONS.map(
+            <nav id="nav" aria-label={ui.mainNav} className={open ? "open" : ""}>
+                {sections.map(
                     (s, i) =>
                         s.nav && (
                             <a

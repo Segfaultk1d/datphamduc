@@ -3,15 +3,15 @@
  * nav: tên hiện trên menu, để '' nếu không muốn có trong menu.
  */
 export const SECTIONS = [
-  { id: 'about', title: 'Giới thiệu', nav: 'Giới thiệu', color: '' },
-  { id: 'projects', title: 'Dự án đang làm', nav: 'Dự án', color: 'cyan' },
-  { id: 'done', title: 'Dự án đã làm', nav: '', color: 'red' },
-  { id: 'skills', title: 'Kỹ năng', nav: 'Kỹ năng', color: '' },
-  { id: 'work', title: 'Kinh nghiệm', nav: 'Kinh nghiệm', color: '' },
+  { id: 'about', title: { vi: 'Giới thiệu', en: 'About' }, nav: { vi: 'Giới thiệu', en: 'About' }, color: '' },
+  { id: 'projects', title: { vi: 'Dự án đang làm', en: 'Current projects' }, nav: { vi: 'Dự án', en: 'Projects' }, color: 'cyan' },
+  { id: 'done', title: { vi: 'Dự án đã làm', en: 'Past projects' }, nav: '', color: 'red' },
+  { id: 'skills', title: { vi: 'Kỹ năng', en: 'Skills' }, nav: { vi: 'Kỹ năng', en: 'Skills' }, color: '' },
+  { id: 'work', title: { vi: 'Kinh nghiệm', en: 'Experience' }, nav: { vi: 'Kinh nghiệm', en: 'Experience' }, color: '' },
   { id: 'scores', title: 'High score', nav: '', color: 'amber' },
-  { id: 'education', title: 'Học vấn', nav: '', color: '' },
-  { id: 'interests', title: 'Sở thích', nav: 'Sở thích', color: 'amber' },
-  { id: 'contact', title: 'Liên hệ', nav: 'Liên hệ', color: 'contact' },
+  { id: 'education', title: { vi: 'Học vấn', en: 'Education' }, nav: '', color: '' },
+  { id: 'interests', title: { vi: 'Sở thích', en: 'Interests' }, nav: { vi: 'Sở thích', en: 'Interests' }, color: 'amber' },
+  { id: 'contact', title: { vi: 'Liên hệ', en: 'Contact' }, nav: { vi: 'Liên hệ', en: 'Contact' }, color: 'contact' },
 ] as const;
 
 export type SectionId = (typeof SECTIONS)[number]['id'];

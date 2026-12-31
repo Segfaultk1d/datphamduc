@@ -16,9 +16,9 @@ export function EmblemDefs() {
 
 const FACE = [[150, 80], [116, 112], [184, 112], [150, 128], [150, 172], [128, 204], [172, 204], [150, 232]];
 
-export function Hood() {
+export function Hood({ label }: { label: string }) {
   return (
-    <svg viewBox="0 0 300 330" role="img" aria-label="Hình neon một người đội mũ trùm">
+    <svg viewBox="0 0 300 330" role="img" aria-label={label}>
       <g stroke="#FF3D5A" strokeWidth="2" transform="translate(7 -6)">
         <path d="M150 14C84 22 52 82 54 160L30 214 8 318M150 14C216 22 248 82 246 160L270 214 292 318" />
       </g>

@@ -13,6 +13,7 @@ npm start          # chạy bản đã build
 | Đường dẫn | Vai trò |
 | --- | --- |
 | `src/data/profile.ts` | Toàn bộ thông tin cá nhân. Mục có `sample: true` là dữ liệu mẫu, điền xong thì xoá |
+| `src/data/ui.ts` | Chữ trên nút và nhãn, tiếng Việt và tiếng Anh |
 | `src/data/sections.ts` | Tên, số thứ tự, màu các phần và phần nào hiện trên menu |
 | `src/app/page.tsx` | Trang chủ, ghép các phần lại |
 | `src/app/globals.css` | Màu sắc, bố cục, hiệu ứng glitch |

@@ -1,12 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Profile } from '@/data/profile';
 import { useFx } from '@/lib/fx';
+import { useContent } from '@/lib/lang';
 import { Decode } from './Decode';
 import { Hud } from './Hud';
 
-export function Hero({ name, role, tagline }: Pick<Profile, 'name' | 'role' | 'tagline'>) {
+export function Hero() {
+  const { profile: { name, role, tagline }, ui } = useContent();
   const motion = useFx('motion');
   const [glitch, setGlitch] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -43,10 +44,10 @@ export function Hero({ name, role, tagline }: Pick<Profile, 'name' | 'role' | 't
       <p className="role">{role}</p>
       <p className="tagline">{tagline}</p>
       <div className="cta">
-        <a className="btn solid" href="#projects">Xem dự án</a>
-        <a className="btn" href="#contact">Liên hệ</a>
+        <a className="btn solid" href="#projects">{ui.seeProjects}</a>
+        <a className="btn" href="#contact">{ui.contactMe}</a>
       </div>
-      <p className="hint">Bấm vào nền để tạo sóng xung kích.</p>
+      <p className="hint">{ui.hint}</p>
     </section>
   );
 }
