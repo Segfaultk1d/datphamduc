@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { profile } from '@/data/profile';
 import { SECTIONS, type SectionId } from '@/data/sections';
+import { asset } from '@/lib/asset';
 import { Hood, PixelIcon } from './art';
 import { CareerStages } from './CareerStages';
 import { CopyEmail } from './CopyEmail';
@@ -29,7 +30,7 @@ export function About() {
       <div className="about">
         <Portrait>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {profile.avatar ? <img src={profile.avatar} alt={`Ảnh của ${profile.name.last}`} /> : <Hood />}
+          {profile.avatar ? <img src={asset(profile.avatar)} alt={`Ảnh của ${profile.name.last}`} /> : <Hood />}
         </Portrait>
         <div>
           <div className="prose">{profile.about.map(t => <p key={t}>{rich(t)}</p>)}</div>

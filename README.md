@@ -21,3 +21,5 @@ npm start          # chạy bản đã build
 | `public/projects/` | Ảnh chụp dự án |
 
 Khoá API và mật khẩu database đặt trong `.env.local` (đã được gitignore).
+
+Mỗi lần push lên `main`, GitHub Actions tự build và đăng lên https://segfaultk1d.github.io/datphamduc/.

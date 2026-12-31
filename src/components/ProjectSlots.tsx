@@ -2,6 +2,7 @@
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import type { NowProject } from '@/data/profile';
+import { asset } from '@/lib/asset';
 import { blip } from '@/lib/fx';
 import { ProjectScreen } from './ProjectScreen';
 import { Tag } from './Tag';
@@ -66,7 +67,7 @@ export function ProjectSlots({ projects }: { projects: NowProject[] }) {
             <div className="slide">
               <div className="devices">
                 <ProjectScreen project={p} />
-                {p.mobileImage && <img className="phone" src={p.mobileImage} alt={`${p.title} trên điện thoại`} loading="lazy" />}
+                {p.mobileImage && <img className="phone" src={asset(p.mobileImage)} alt={`${p.title} trên điện thoại`} loading="lazy" />}
               </div>
             </div>
           </div>
